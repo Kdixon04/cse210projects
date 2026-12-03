@@ -12,9 +12,9 @@ class Video{
         _comments = new List<Comment>();
     }
 
-    public void AddComment()
+    public void AddComment(Comment comment)
     {
-        
+        _comments.Add(comment);
     }
 
     public int GetCommentCount()
