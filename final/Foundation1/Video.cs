@@ -19,6 +19,6 @@ class Video{
 
     public int GetCommentCount()
     {
-        return 1;
+        return _comments.Count;
     }
 }
