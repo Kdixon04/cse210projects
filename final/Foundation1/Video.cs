@@ -20,6 +20,10 @@ class Video{
 
     public int GetCommentCount()
     {
+        // foreach(int i in _comments)
+        // {
+        //     int i += i;
+        // }
         return 1;
     }
 }

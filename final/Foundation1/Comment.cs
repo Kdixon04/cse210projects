@@ -7,4 +7,14 @@ class Comment{
         _commentName = commentName;
         _text = text;
     }
+
+    public string GetCommentName()
+    {
+        return _commentName;
+    }
+
+    public string GetText()
+    {
+        return _text;
+    }
 }
