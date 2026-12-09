@@ -4,18 +4,17 @@ class Word
     private string _word;
     private bool _hidden;
 
-    public Word(string Word)
+    public Word(string word)
     {
-        _word = Word;
+        _word = word;
         _hidden = false;
-
     }
-    // getter
-    public bool isHidden()
+
+    public bool IsHidden()
     {
         return _hidden;
     }
-    // setter
+
     public void Hide()
     {
         _hidden = true;
@@ -23,9 +22,10 @@ class Word
 
     public string GetWordString()
     {
-        string returnString = ";";
+        string returnString;
         if (_hidden)
-        {//    for(int i = 0; i < _word.Length; i++)
+        {
+            returnString = "";
             foreach(char c in _word)
             {
                 returnString += '_';
@@ -37,11 +37,4 @@ class Word
         }
         return returnString;
     }
-
-    public void Display()
-    {
-        Console.Write($"{GetWordString()} ");
-    }
-
-
 }

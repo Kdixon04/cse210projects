@@ -4,17 +4,33 @@ class Program
 {
     static void Main(string[] args)
     {
-        Word myWord = new Word("Secret");
+        // Creativity: the program hides only words that are still visible, so every
+        // press of Enter makes progress until the entire scripture is hidden.
+        Scripture scripture = new Scripture(
+            "Proverbs", 3, 5, 6,
+            "Trust in the Lord with all thine heart and lean not unto thine own understanding. " +
+            "In all thy ways acknowledge him and he shall direct thy paths.");
 
-        // myWord.Display();
-        // myWord.Hide();
-        // Console.WriteLine();
-        // myWord.Display();
+        while (true)
+        {
+            Console.Clear();
+            scripture.Display();
 
-        Scripture myScripture = new Scripture("Moses", 1, 39,
-        "Behold, this is my work and my glory to bring to pass the immortalilty and eternal life of man");
-        myScripture.ShowScripture();    
-       
+            if (scripture.IsCompletelyHidden())
+            {
+                break;
+            }
+
+            Console.WriteLine();
+            Console.Write("Press Enter to hide words or type quit: ");
+            string input = Console.ReadLine() ?? "quit";
+
+            if (input.Trim().Equals("quit", StringComparison.OrdinalIgnoreCase))
+            {
+                break;
+            }
+
+            scripture.HideRandomWords(3);
+        }
     }
-       
 }
