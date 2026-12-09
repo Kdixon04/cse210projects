@@ -1,25 +1,18 @@
 class BreathingActivity : BaseActivity
 {
+    public BreathingActivity()
+        : base("Breathing Activity", "This activity will help you relax by walking you through breathing in and out slowly. Clear your mind and focus on your breathing.") { }
 
-    // No attributes to initialize so the constructor is empty
-    public BreathingActivity() : base()
-    {
-        
-    }
     public void RunActivity()
     {
-        // call StartActivity() method
-        RunCountDownMessage("Get Ready", 5);
-        StartTimer();
-        // DateTime endTime = DateTime.Now.AddSeconds(20); // Delete Later 
-        // while (DateTime.Now < endTime)
-        while (! HasTimerExpired()) // When Code is ready
-        { 
-            RunCountDownMessage("Breath in", 4);
-            RunCountDownMessage("Breath out", 6);
+        StartActivity();
+        while (!HasTimerExpired())
+        {
+            int inSeconds = Math.Min(4, SecondsRemaining());
+            if (inSeconds > 0) RunCountDownMessage("Breathe in...", inSeconds);
+            int outSeconds = Math.Min(6, SecondsRemaining());
+            if (outSeconds > 0) RunCountDownMessage("Breathe out...", outSeconds);
         }
-        
-
-        // Call EndActivity()
+        EndActivity();
     }
 }
