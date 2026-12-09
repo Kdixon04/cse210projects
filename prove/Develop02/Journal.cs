@@ -1,15 +1,20 @@
-using System.ComponentModel;
-using System.Security.Cryptography.X509Certificates;
-
 class Journal
 {
-    public List<JournalEntry> _entries = new List<JournalEntry>();
+    private readonly List<JournalEntry> _entries = new List<JournalEntry>();
+    private const string Separator = "~|~";
 
     public void DisplayJournal()
     {
-        foreach(JournalEntry entry in _entries)
+        if (_entries.Count == 0)
+        {
+            Console.WriteLine("There are no journal entries to display.");
+            return;
+        }
+
+        foreach (JournalEntry entry in _entries)
         {
             entry.DisplayJournalEntry();
+            Console.WriteLine();
         }
     }
 
@@ -18,49 +23,50 @@ class Journal
         JournalEntry newEntry = new JournalEntry();
         newEntry.CreateJournalEntry();
         _entries.Add(newEntry);
+        Console.WriteLine("Journal entry saved.");
     }
 
-    public void CreateJournalEntry()
-    {
-        
-    }
-    
     public void WriteToFile(string filename)
     {
-        using (StreamWriter outputfile = new StreamWriter(filename))
+        try
         {
-            foreach(JournalEntry entry in _entries)
+            using StreamWriter outputFile = new StreamWriter(filename);
+            foreach (JournalEntry entry in _entries)
             {
-                outputfile.WriteLine(entry.ToString());
+                outputFile.WriteLine(entry.ToFileString(Separator));
             }
+
+            Console.WriteLine($"Journal saved to {filename}.");
+        }
+        catch (IOException)
+        {
+            Console.WriteLine("The journal could not be saved. Check the filename and try again.");
         }
     }
-    string filename = "Program.cs";
 
     public void ReadFromFile(string filename)
     {
-        
-        string[] lines = System.IO.File.ReadAllLines(filename);
-
-        foreach (string line in lines)
+        try
         {
-            string[] parts = line.Split("#");
+            string[] lines = File.ReadAllLines(filename);
+            List<JournalEntry> loadedEntries = new List<JournalEntry>();
 
-            string _date = parts[0];
-            string _entryQuestion = parts[1];
-            string _entryText = parts[2];
+            foreach (string line in lines)
+            {
+                string[] parts = line.Split(Separator);
+                if (parts.Length >= 3)
+                {
+                    loadedEntries.Add(new JournalEntry(parts[0], parts[1], parts[2]));
+                }
+            }
 
-            JournalEntry entry = new JournalEntry();
-            entry.CreateEntryWithData(_date, _entryQuestion, _entryText);
-            _entries.Add(entry);
+            _entries.Clear();
+            _entries.AddRange(loadedEntries);
+            Console.WriteLine($"Journal loaded from {filename}.");
+        }
+        catch (IOException)
+        {
+            Console.WriteLine("The journal could not be loaded. Check the filename and try again.");
         }
     }
-     public override string ToString(_date, _entryQuestion, _journalEntry)
-    {
-        string outputString = "";
-        outputString = $"{_date}#{_entryQuestion}#{_journalEntry}";
-        
-        return outputString;
-    }
-
 }

@@ -4,6 +4,6 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello Foundation1 World!");
+        Comment c1 = new Comment("Justin Castor", "This vid is great!");
     }
 }
