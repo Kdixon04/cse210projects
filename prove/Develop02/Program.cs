@@ -36,6 +36,4 @@ class Program
         return Console.ReadLine() ?? string.Empty;
     }
 
-    // Creativity beyond the core requirements: invalid choices, empty journals,
-    // missing files, and save/load errors are handled without crashing the program.
 }
